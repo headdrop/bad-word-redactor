@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "나쁜말 필터",
+  "version": "1.0",
+  "description": "설정한 단어를 실시간으로 마스킹 처리합니다.",
+  "permissions": ["storage"],
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

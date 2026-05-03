@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>나쁜말 필터 설정</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; padding: 20px; width: 380px; background-color: #f9f9f9; }
+    h2 { color: #333; font-size: 18px; border-bottom: 2px solid #007bff; padding-bottom: 8px; }
+    label { font-weight: bold; display: block; margin-top: 15px; margin-bottom: 5px; color: #555; }
+    textarea, input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px; }
+    textarea { resize: vertical; }
+    button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 20px; font-weight: bold; }
+    button:hover { background-color: #0056b3; }
+    .hint { font-size: 11px; color: #888; margin-top: 4px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h2>마스킹 설정</h2>
+  
+  <label>마스킹할 단어 (차단 목록)</label>
+  <textarea id="target" rows="4" placeholder="바보, 멍청이, /badword\d+/"></textarea>
+  <p class="hint">쉼표(,)로 구분합니다. 일반 단어와 /정규식/ 형식을 사용할 수 있습니다.</p>
+
+  <label>바꿀 문자 (치환 후)</label>
+  <input type="text" id="mask" value="OOO" placeholder="예: 냐냐냥!!!">
+
+  <label>적용할 도메인 (줄바꿈으로 구분)</label>
+  <textarea id="domain" rows="5" placeholder="naver.com&#10;google.com&#10;youtube.com"></textarea>
+  <p class="hint">한 줄에 하나씩 도메인을 입력하세요. 비워두면 전체 적용.</p>
+
+  <button id="save">설정 저장 및 적용</button>
+  <script src="options.js"></script>
+</body>
+</html>
